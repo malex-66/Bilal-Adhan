@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   Mīqāt — palette derived from the sky over the prayer day
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  --bg: #f3ecdd;
+  --bg-2: #e7eef3;
+  --bg-3: #faf6ee;
+  --surface: 255 253 247;
+  --surface-a: 0.82;
+  --overlay: #fffdf7;
+  --scrim: 16 28 40;
+
+  --fg: #10202e;
+  --fg-soft: #2c4257;
+  --muted: #5f7488;
+  --line: 24 52 76;
+  --line-a: 0.14;
+
+  --brass: #9a6a1f;
+  --brass-soft: #c08c33;
+  --emerald: #0d7f57;
+  --cyan: #0a7593;
+  --violet: #5b45c4;
+  --rose: #c53350;
+  --amber: #b16a09;
+  --danger: #c62b2b;
+  --ok: #0d7f57;
+  --warn: #b16a09;
+  --info: #0a7593;
+
+  --p-imsak: #4a4fbf;
+  --p-fajr: #3f6fd8;
+  --p-sunrise: #c9761a;
+  --p-dhuhr: #a8760a;
+  --p-asr: #b1552a;
+  --p-maghrib: #c02f52;
+  --p-isha: #6a3fbe;
+  --p-midnight: #10688c;
+
+  --glow: 154 106 31;
+  --grain: 0.05;
+  --pattern: 0.055;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #05090f;
+  --bg-2: #071522;
+  --bg-3: #0b1a28;
+  --surface: 14 26 39;
+  --surface-a: 0.72;
+  --overlay: #12243a;
+  --scrim: 2 6 12;
+
+  --fg: #e9f2fb;
+  --fg-soft: #c3d5e6;
+  --muted: #8ba3ba;
+  --line: 150 190 225;
+  --line-a: 0.16;
+
+  --brass: #e6b56a;
+  --brass-soft: #f0cd96;
+  --emerald: #3ddba0;
+  --cyan: #37cfee;
+  --violet: #a693ff;
+  --rose: #ff7288;
+  --amber: #ffb545;
+  --danger: #ff6161;
+  --ok: #3ddba0;
+  --warn: #ffb545;
+  --info: #37cfee;
+
+  --p-imsak: #7d84ff;
+  --p-fajr: #6ea6ff;
+  --p-sunrise: #ffb45c;
+  --p-dhuhr: #ffd766;
+  --p-asr: #ff9a5e;
+  --p-maghrib: #ff6f8b;
+  --p-isha: #b18cff;
+  --p-midnight: #4fc8f0;
+
+  --glow: 230 181 106;
+  --grain: 0.075;
+  --pattern: 0.07;
+}
+
+@theme inline {
+  --color-line: rgb(var(--line) / var(--line-a));
+  --color-linestrong: rgb(var(--line) / calc(var(--line-a) * 2.4));
+  --color-surface: rgb(var(--surface) / var(--surface-a));
+  --color-glow: rgb(var(--glow) / 1);
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg-2);
+  --color-bg3: var(--bg-3);
+  --color-fg: var(--fg);
+  --color-fgsoft: var(--fg-soft);
+  --color-muted: var(--muted);
+  --color-overlay: var(--overlay);
+  --color-brass: var(--brass);
+  --color-brasssoft: var(--brass-soft);
+  --color-emerald: var(--emerald);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-rose: var(--rose);
+  --color-amber: var(--amber);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Amiri", "Plus Jakarta Sans", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--line) / var(--line-a));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: rgb(var(--glow) / 0.28);
+  }
+
+  /* Scrollbars drawn in the artifact's own language */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--glow) / 0.45) rgb(var(--line) / 0.08);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--line) / 0.07);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      rgb(var(--glow) / 0.7),
+      color-mix(in oklab, var(--cyan) 55%, transparent)
+    );
+    border-radius: 99px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgb(var(--glow) / 0.95), var(--cyan));
+    background-clip: padding-box;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    width: 100%;
+    height: 22px;
+    cursor: grab;
+  }
+  input[type="range"]:active {
+    cursor: grabbing;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--brass) 70%, transparent) 0%,
+      color-mix(in oklab, var(--brass) 70%, transparent) var(--fill, 50%),
+      rgb(var(--line) / 0.22) var(--fill, 50%),
+      rgb(var(--line) / 0.22) 100%
+    );
+  }
+  input[type="range"]::-moz-range-track {
+    height: 4px;
+    border-radius: 99px;
+    background: rgb(var(--line) / 0.22);
+  }
+  input[type="range"]::-moz-range-progress {
+    height: 4px;
+    border-radius: 99px;
+    background: var(--brass);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 99px;
+    background: var(--overlay);
+    border: 2px solid var(--brass);
+    box-shadow: 0 0 0 4px rgb(var(--glow) / 0.14), 0 2px 6px rgb(var(--scrim) / 0.35);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  input[type="range"]:hover::-webkit-slider-thumb {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 7px rgb(var(--glow) / 0.18), 0 2px 10px rgb(var(--scrim) / 0.4);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 99px;
+    background: var(--overlay);
+    border: 2px solid var(--brass);
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@utility panel {
+  background: linear-gradient(
+    160deg,
+    rgb(var(--surface) / calc(var(--surface-a) + 0.1)),
+    rgb(var(--surface) / var(--surface-a))
+  );
+  border: 1px solid rgb(var(--line) / var(--line-a));
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset,
+    0 18px 44px -28px rgb(var(--scrim) / 0.65);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@utility hairline {
+  border: 1px solid rgb(var(--line) / var(--line-a));
+}
+
+/* ============================================================
+   Motion
+   ============================================================ */
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2.5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--glow) / 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgb(var(--glow) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--glow) / 0);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.enter {
+  animation: floatUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.drifting {
+  animation: drift 26s ease-in-out infinite;
+}
+.pulse-ring {
+  animation: pulseRing 2.4s ease-out infinite;
+}
+.twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .drifting,
+  .pulse-ring,
+  .twinkle {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ============================================================
+   Print — monthly timetable
+   ============================================================ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .print-area {
+    position: static !important;
+    display: block !important;
+    color: #000 !important;
+  }
+  .print-area table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9.5pt !important;
+  }
+  .print-area th,
+  .print-area td {
+    border: 1px solid #999 !important;
+    padding: 3px 4px !important;
+    color: #000 !important;
+    background: #fff !important;
+    text-align: center !important;
+  }
+  .print-area thead th {
+    background: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Bilal Adhan — Prayer Times & Qibla",
+  "short_name": "Bilal Adhan",
+  "description": "Offline-capable Islamic prayer times, Qibla compass and monthly timetables for any location on earth.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05090f",
+  "theme_color": "#05090f",
+  "categories": ["lifestyle", "utilities", "education"],
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
